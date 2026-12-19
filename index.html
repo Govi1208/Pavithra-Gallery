@@ -17,6 +17,49 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- Loading screen: a ring of ticks around a heart -->
+    <div class="loader" role="status" aria-label="Loading">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(0 50 50)" style="--i: 0" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(15 50 50)" style="--i: 1" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(30 50 50)" style="--i: 2" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(45 50 50)" style="--i: 3" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(60 50 50)" style="--i: 4" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(75 50 50)" style="--i: 5" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(90 50 50)" style="--i: 6" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(105 50 50)" style="--i: 7" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(120 50 50)" style="--i: 8" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(135 50 50)" style="--i: 9" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(150 50 50)" style="--i: 10" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(165 50 50)" style="--i: 11" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(180 50 50)" style="--i: 12" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(195 50 50)" style="--i: 13" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(210 50 50)" style="--i: 14" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(225 50 50)" style="--i: 15" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(240 50 50)" style="--i: 16" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(255 50 50)" style="--i: 17" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(270 50 50)" style="--i: 18" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(285 50 50)" style="--i: 19" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(300 50 50)" style="--i: 20" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(315 50 50)" style="--i: 21" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(330 50 50)" style="--i: 22" />
+        <line x1="50" y1="6" x2="50" y2="20" transform="rotate(345 50 50)" style="--i: 23" />
+        <path d="M50 66C30 54 31 37 41 36c5-.5 8 3 9 6 1-3 4-6.500 9-6 10 1 11 18-9 30z" />
+      </svg>
+    </div>
+    <script>
+      // hide the loader when everything has loaded, or after 8 seconds at most
+      (() => {
+        const loader = document.querySelector(".loader");
+        const start = Date.now();
+        const hide = () => loader.classList.add("done");
+        addEventListener("load", () =>
+          setTimeout(hide, Math.max(0, 1000 - (Date.now() - start)))
+        );
+        setTimeout(hide, 8000);
+      })();
+    </script>
+
     <div class="album-cover">
       <div class="swiper">
         <div class="swiper-wrapper">
