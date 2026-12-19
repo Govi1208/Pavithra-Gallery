@@ -332,10 +332,14 @@ body {
   outline-width: 2px;
 }
 
+.controls {
+  padding-top: 6px;
+}
+
 .controls button {
-  width: 30px;
-  margin: 4px 8px;
-  font-size: 0.75rem;
+  width: 36px;
+  margin: 4px 12px;
+  font-size: 0.85rem;
 }
 
 /* Short screens, such as a phone held sideways */
@@ -378,8 +382,8 @@ body {
     margin: 18px 0 8px;
   }
   .controls button {
-    width: 42px;
-    margin: 8px 16px;
-    font-size: 0.95rem;
+    width: 48px;
+    margin: 10px 18px;
+    font-size: 1.1rem;
   }
 }
