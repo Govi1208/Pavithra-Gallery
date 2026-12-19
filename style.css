@@ -95,102 +95,15 @@ body {
   cursor: pointer;
 }
 
-/* Music Player */
-
-.music-player {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: var(--primary-clr);
-  width: 380px;
-  padding: 10px 30px;
-  border-radius: 20px;
-}
-
-.music-player h1 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.music-player p {
-  font-size: 1rem;
-  font-weight: 400;
-  opacity: 0.6;
-}
-
-/* Music Player Progress */
-
-#progress {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  height: 7px;
-  background: rgba(163, 162, 164, 0.4);
-  border-radius: 4px;
-  margin: 32px 0 24px;
-  cursor: pointer;
-}
-
-#progress::-webkit-slider-thumb {
-  appearance: none;
-  -webkit-appearance: none;
-  background: rgba(163, 162, 164, 0.9);
-  width: 16px;
-  aspect-ratio: 1/1;
-  border-radius: 50%;
-  outline: 4px solid var(--primary-clr);
-  box-shadow: 0 6px 10px rgba(5, 36, 28, 0.3);
-}
-
-/* Music Player Controls */
-
-.controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.controls button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 50px;
-  aspect-ratio: 1/1;
-  margin: 20px;
-  background: rgba(163, 162, 164, 0.3);
-  color: var(--primary-clr);
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  outline: 0;
-  font-size: 1.1rem;
-  box-shadow: 0 10px 20px rgba(5, 36, 28, 0.3);
-  cursor: pointer;
-  transition: all 0.3s linear;
-}
-
-.controls button:is(:hover, :focus-visible) {
-  transform: scale(0.96);
-}
-
-.controls button:nth-child(2) {
-  transform: scale(1.3);
-}
-
-.controls button:nth-child(2):is(:hover, :focus-visible) {
-  transform: scale(1.25);
-}
-
 /* Fit everything on one screen (laptop and mobile), with no scrollbar */
 :root {
   /* picture width follows the free screen height; height is width x 4/3 */
-  --slide-w: clamp(90px, calc((100vh - 170px) * 0.6), min(340px, 72vw));
+  --slide-w: clamp(90px, calc((100vh - 205px) * 0.6), min(340px, 72vw));
 }
 
 @supports (height: 100dvh) {
   :root {
-    --slide-w: clamp(90px, calc((100dvh - 170px) * 0.6), min(340px, 72vw));
+    --slide-w: clamp(90px, calc((100dvh - 205px) * 0.6), min(340px, 72vw));
   }
 }
 
@@ -218,18 +131,24 @@ body {
   width: var(--slide-w);
 }
 
-/* Player below the pictures, so the big picture stays uncovered */
+/* Player: a glass card below the pictures */
 .music-player {
-  width: min(300px, calc(100% - 32px));
-  /* sit higher: pulled up towards the pictures, with space underneath */
-  margin: calc(var(--slide-w) * -0.1) auto clamp(20px, 5vh, 48px);
-  padding: 0;
   position: relative;
   z-index: 2;
+  width: min(360px, calc(100% - 24px));
+  margin: calc(var(--slide-w) * -0.1) auto clamp(8px, 2vh, 28px);
+  padding: 12px 18px 10px;
+  color: #fff;
+  background: rgba(10, 10, 12, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .track {
-  width: 100%;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -237,20 +156,9 @@ body {
 
 .thumb {
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   flex: none;
-}
-
-/* the 3 waves sit in the middle of the small photo */
-.thumb .wave {
-  position: absolute;
-  inset: 0;
-  justify-content: center;
-  padding: 18px 0;
-  height: 100%;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.4);
 }
 
 .cover {
@@ -258,7 +166,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 .info {
@@ -270,32 +178,57 @@ body {
 .music-player p {
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .music-player h1 {
-  font-size: 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
   line-height: 1.4;
 }
 
-.music-player p {
-  font-size: 0.75rem;
+.music-player h1 span {
+  display: inline-block;
 }
 
-/* 3-bar music wave */
+.music-player h1.scrolling span {
+  animation: title-scroll 6s linear infinite alternate;
+}
+
+@keyframes title-scroll {
+  0%,
+  15% {
+    transform: translateX(0);
+  }
+  85%,
+  100% {
+    transform: translateX(var(--shift));
+  }
+}
+
+.music-player p {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  text-overflow: ellipsis;
+}
+
+/* 3 waves in the middle of the small photo */
 .wave {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: flex-end;
+  justify-content: center;
   gap: 3px;
-  height: 18px;
-  flex: none;
+  padding: 16px 0;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.4);
 }
 
 .wave span {
   width: 4px;
   height: 100%;
   border-radius: 2px;
-  background: var(--primary-clr);
+  background: #fff;
   transform-origin: bottom;
   transform: scaleY(0.35);
   animation: wave 0.9s ease-in-out infinite alternate paused;
@@ -323,67 +256,162 @@ body {
 }
 
 #progress {
+  --played: 0%;
+  display: block;
+  width: 100%;
   height: 4px;
-  margin: 8px 0 4px;
+  margin: 12px 0 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    #fff var(--played),
+    rgba(255, 255, 255, 0.3) var(--played)
+  );
+  cursor: pointer;
 }
 
 #progress::-webkit-slider-thumb {
-  width: 10px;
-  outline-width: 2px;
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+#progress::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  opacity: 0.75;
 }
 
 .controls {
-  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
 }
 
-.controls button {
-  width: 36px;
-  margin: 4px 12px;
-  font-size: 0.85rem;
+.music-player button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.music-player button:hover {
+  transform: scale(1.1);
+}
+
+.music-player button:focus-visible {
+  outline: 2px solid #fff;
+}
+
+.music-player button.play-pause-btn {
+  width: 52px;
+  height: 52px;
+  font-size: 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.2);
+}
+
+/* green when favourite, shuffle or repeat is on */
+.music-player button[aria-pressed="true"] {
+  color: #1ed760;
 }
 
 /* Short screens, such as a phone held sideways */
 @media (max-height: 520px) {
+  :root {
+    --slide-w: clamp(90px, calc((100vh - 170px) * 0.6), 220px);
+  }
   .swiper {
     padding-top: 8px;
   }
-  .thumb {
-    width: 40px;
-    height: 40px;
+  .music-player {
+    padding: 6px 16px 4px;
+    margin-bottom: 4px;
   }
-  .thumb .wave {
-    padding: 12px 0;
+  .thumb {
+    width: 38px;
+    height: 38px;
+  }
+  .wave {
+    padding: 11px 0;
+  }
+  .music-player h1 {
+    font-size: 0.95rem;
+  }
+  .music-player p {
+    font-size: 0.7rem;
   }
   #progress {
-    margin: 4px 0 2px;
+    margin: 6px 0 2px;
+  }
+  .times {
+    display: none;
+  }
+  .controls {
+    margin-top: 0;
+  }
+  .music-player button {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+  .music-player button.play-pause-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
   }
 }
 
-/* Phone held upright: line the player up with the picture and space it out */
-@media (max-width: 600px) and (min-height: 640px) {
+/* Phone held upright: a little more room in the card */
+@media (max-width: 600px) and (min-height: 680px) {
   .music-player {
-    width: var(--slide-w);
-    margin: 4px auto 0;
+    margin-top: 0;
+    padding: 14px 18px 14px;
   }
   .thumb {
-    width: 64px;
-    height: 64px;
+    width: 60px;
+    height: 60px;
   }
-  .thumb .wave {
-    padding: 21px 0;
-  }
-  .music-player h1 {
-    font-size: 1.15rem;
-  }
-  .music-player p {
-    font-size: 0.85rem;
+  .wave {
+    padding: 19px 0;
   }
   #progress {
-    margin: 18px 0 8px;
+    margin: 16px 0 8px;
   }
-  .controls button {
-    width: 48px;
-    margin: 10px 18px;
-    font-size: 1.1rem;
+  .controls {
+    margin-top: 8px;
+  }
+  .music-player button {
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+  }
+  .music-player button.play-pause-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 1.6rem;
   }
 }

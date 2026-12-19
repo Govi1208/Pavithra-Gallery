@@ -4,7 +4,7 @@ const controlIcon = document.getElementById("controlIcon");
 const playPauseButton = document.querySelector(".play-pause-btn");
 const nextButton = document.querySelector(".controls button.forward");
 const prevButton = document.querySelector(".controls button.backward");
-const songName = document.querySelector(".music-player h1");
+const songName = document.querySelector(".music-player h1 span");
 const artistName = document.querySelector(".music-player p");
 
 const songs = [
@@ -66,60 +66,167 @@ let currentSongIndex = 3;
 const cover = document.querySelector(".music-player .cover");
 cover.src = wrapper.children[currentSongIndex].querySelector("img").src;
 
+// Each song plays for this many seconds
+const CLIP_SECONDS = 30;
+const currentTimeText = document.getElementById("currentTime");
+const totalTimeText = document.getElementById("totalTime");
+const favButton = document.querySelector(".fav-btn");
+const shuffleButton = document.querySelector(".controls button.shuffle");
+const repeatButton = document.querySelector(".controls button.repeat");
+let shuffleOn = false;
+let repeatOn = false;
+
+// Favourite song titles are kept in the browser's local storage
+const FAV_KEY = "favouriteSongs";
+let favourites = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(FAV_KEY));
+  if (Array.isArray(saved)) favourites = saved;
+} catch (error) {
+  // storage blocked or damaged: start with no favourites
+}
+
+function showFavourite() {
+  const isFav = favourites.includes(songs[currentSongIndex].title);
+  favButton.setAttribute("aria-pressed", isFav);
+  favButton.firstElementChild.className = `${isFav ? "fa-solid" : "fa-regular"} fa-heart`;
+}
+
+favButton.addEventListener("click", () => {
+  const title = songs[currentSongIndex].title;
+  favourites = favourites.includes(title)
+    ? favourites.filter((item) => item !== title)
+    : [...favourites, title];
+  try {
+    localStorage.setItem(FAV_KEY, JSON.stringify(favourites));
+  } catch (error) {
+    // storage blocked: the heart still works until the page closes
+  }
+  showFavourite();
+});
+
+function formatTime(seconds) {
+  return `00:${String(Math.floor(seconds)).padStart(2, "0")}`;
+}
+
+function showProgress(seconds) {
+  const max = Number(progress.max) || CLIP_SECONDS;
+  progress.value = seconds;
+  progress.style.setProperty("--played", `${(seconds / max) * 100}%`);
+  currentTimeText.textContent = formatTime(seconds);
+}
+
+// A long song title scrolls sideways so it can be read in full
+function fitTitle() {
+  const box = songName.parentElement;
+  box.classList.remove("scrolling");
+  const extra = songName.offsetWidth - box.clientWidth;
+  if (extra > 0) {
+    box.style.setProperty("--shift", `-${extra}px`);
+    box.classList.add("scrolling");
+  }
+}
+window.addEventListener("resize", fitTitle);
+document.fonts.ready.then(fitTitle);
+
 function updateSongInfo() {
   songName.textContent = songs[currentSongIndex].title;
   artistName.textContent = songs[currentSongIndex].name;
   song.src = songs[currentSongIndex].source;
+  progress.max = CLIP_SECONDS;
+  showProgress(0);
+  showFavourite();
+  fitTitle();
 }
 
-// The wave moves only while a song is playing
 const player = document.querySelector(".music-player");
-song.addEventListener("play", () => player.classList.add("playing"));
-song.addEventListener("pause", () => player.classList.remove("playing"));
 
-song.addEventListener("timeupdate", () => {
-  if (!song.paused) {
-    progress.value = song.currentTime;
-  }
+// The button icon and the wave follow what the audio is really doing
+song.addEventListener("play", () => {
+  player.classList.add("playing");
+  controlIcon.classList.replace("fa-play", "fa-pause");
 });
-
-song.addEventListener("loadedmetadata", () => {
-  progress.max = song.duration;
-  progress.value = song.currentTime;
+song.addEventListener("pause", () => {
+  player.classList.remove("playing");
+  controlIcon.classList.replace("fa-pause", "fa-play");
 });
-
-song.addEventListener("ended", () => {
-  swiper.slideNext();
-});
-
-function pauseSong() {
-  song.pause();
-  controlIcon.classList.remove("fa-pause");
-  controlIcon.classList.add("fa-play");
-}
 
 function playSong() {
-  song.play();
-  controlIcon.classList.add("fa-pause");
-  controlIcon.classList.remove("fa-play");
+  // play() fails if the browser blocks it or the song changes first
+  song.play()?.catch(() => {});
 }
 
 function playPause() {
   if (song.paused) {
     playSong();
   } else {
-    pauseSong();
+    song.pause();
   }
 }
+
+function nextSong() {
+  if (shuffleOn) {
+    // jump 1 to 9 pictures ahead, so it is never the same picture
+    const jump = 1 + Math.floor(Math.random() * (slideCount - 1));
+    swiper.slideToLoop((swiper.realIndex + jump) % (slideCount * 2));
+  } else {
+    swiper.slideNext();
+  }
+}
+
+let lastFinish = 0;
+
+function finishSong() {
+  // the end can be reported twice before the next song loads: act only once
+  if (Date.now() - lastFinish < 1000) return;
+  lastFinish = Date.now();
+  if (repeatOn) {
+    song.currentTime = 0;
+    showProgress(0);
+    playSong();
+  } else {
+    nextSong();
+  }
+}
+
+song.addEventListener("timeupdate", () => {
+  if (song.currentTime >= CLIP_SECONDS) {
+    finishSong();
+  } else {
+    showProgress(song.currentTime);
+  }
+});
+
+song.addEventListener("loadedmetadata", () => {
+  progress.max = Math.min(CLIP_SECONDS, song.duration || CLIP_SECONDS);
+  totalTimeText.textContent = formatTime(Number(progress.max));
+});
+
+song.addEventListener("ended", finishSong);
 
 playPauseButton.addEventListener("click", playPause);
 
 progress.addEventListener("input", () => {
-  song.currentTime = progress.value;
+  // stop just short of the end so dragging does not skip the song
+  const seconds = Math.min(Number(progress.value), Number(progress.max) - 0.5);
+  song.currentTime = seconds;
+  showProgress(seconds);
 });
 
-progress.addEventListener("change", () => {
-  playSong();
+progress.addEventListener("change", playSong);
+
+function toggle(button, on) {
+  button.setAttribute("aria-pressed", on);
+}
+
+shuffleButton.addEventListener("click", () => {
+  shuffleOn = !shuffleOn;
+  toggle(shuffleButton, shuffleOn);
+});
+
+repeatButton.addEventListener("click", () => {
+  repeatOn = !repeatOn;
+  toggle(repeatButton, repeatOn);
 });
 
 updateSongInfo();
@@ -141,13 +248,16 @@ const swiper = new Swiper(".swiper", {
   },
 });
 
-nextButton.addEventListener("click", () => swiper.slideNext());
+nextButton.addEventListener("click", nextSong);
 prevButton.addEventListener("click", () => swiper.slidePrev());
 
 swiper.on("realIndexChange", () => {
   // 10 pictures share 7 songs, so the song list repeats
   currentSongIndex = (swiper.realIndex % slideCount) % songs.length;
-  cover.src = swiper.slides[swiper.activeIndex].querySelector("img").src;
+  // look the picture up by its number: its position changes while looping
+  cover.src = wrapper.querySelector(
+    `[data-swiper-slide-index="${swiper.realIndex}"] img`
+  ).src;
   updateSongInfo();
   playSong();
 });

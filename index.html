@@ -143,24 +143,37 @@
             </div>
           </div>
           <div class="info">
-            <h1>Title</h1>
+            <h1><span>Title</span></h1>
             <p>Song Name</p>
           </div>
+          <button class="fav-btn" aria-label="Favourite" aria-pressed="false">
+            <i class="fa-regular fa-heart"></i>
+          </button>
         </div>
 
         <audio id="song"></audio>
 
-        <input type="range" value="0" id="progress" />
+        <input type="range" value="0" max="30" id="progress" aria-label="Song position" />
+        <div class="times">
+          <span id="currentTime">00:00</span>
+          <span id="totalTime">00:30</span>
+        </div>
 
         <div class="controls">
-          <button class="backward">
-            <i class="fa-solid fa-backward"></i>
+          <button class="shuffle" aria-label="Shuffle" aria-pressed="false">
+            <i class="fa-solid fa-shuffle"></i>
           </button>
-          <button class="play-pause-btn">
+          <button class="backward" aria-label="Previous">
+            <i class="fa-solid fa-backward-step"></i>
+          </button>
+          <button class="play-pause-btn" aria-label="Play or pause">
             <i class="fa-solid fa-play" id="controlIcon"></i>
           </button>
-          <button class="forward">
-            <i class="fa-solid fa-forward"></i>
+          <button class="forward" aria-label="Next">
+            <i class="fa-solid fa-forward-step"></i>
+          </button>
+          <button class="repeat" aria-label="Repeat this song" aria-pressed="false">
+            <i class="fa-solid fa-repeat"></i>
           </button>
         </div>
       </div>
