@@ -13,6 +13,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" />
     <!-- Your styles (after the library styles so they can override them) -->
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -63,11 +64,12 @@
     <!-- Password screen: keeps casual visitors out, it is not real security -->
     <div class="lock">
       <form class="lock-card">
-        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        <span class="lock-badge" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
         <h2>Pavithra Gallery</h2>
-        <input type="password" id="password" placeholder="Enter password"
+        <p class="lock-sub">A little place made only for you</p>
+        <input type="password" id="password" placeholder="Your secret word"
           aria-label="Password" autocomplete="current-password" required />
-        <button type="submit">Open</button>
+        <button type="submit">Unlock memories</button>
         <p class="lock-error" role="alert"></p>
       </form>
     </div>
