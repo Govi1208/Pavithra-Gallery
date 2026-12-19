@@ -236,6 +236,8 @@ const swiper = new Swiper(".swiper", {
   slidesPerView: "auto",
   grabCursor: true,
   spaceBetween: 40,
+  // less space on phones, so the next pictures still peek in
+  breakpoints: { 0: { spaceBetween: 16 }, 601: { spaceBetween: 40 } },
   coverflowEffect: {
     rotate: 25,
     stretch: 0,
