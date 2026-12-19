@@ -463,8 +463,22 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #1a0b2e;
+  background: #0b0610;
+  overflow: hidden;
   transition: opacity 0.5s, visibility 0.5s;
+}
+
+/* same background, movement and soft blur as the page */
+.loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/8727c9b1-be21-4932-a221-4257b59a74dd)
+    no-repeat;
+  animation: slidein 120s forwards infinite alternate;
+  filter: blur(8px);
+  transform: scale(1.05);
 }
 
 .loader.done {
