@@ -469,7 +469,8 @@ body {
 }
 
 /* same background, movement and soft blur as the page */
-.loader::before {
+.loader::before,
+.lock::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -518,4 +519,64 @@ body {
   50% {
     transform: scale(1.12);
   }
+}
+
+/* Password screen */
+.lock {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  background: #0b0610;
+  color: #fff;
+}
+
+.lock-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(320px, 100%);
+  padding: 28px 24px 18px;
+  background: rgba(10, 10, 12, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.lock-card > i {
+  font-size: 2rem;
+  color: #ff3d63;
+}
+
+.lock-card input,
+.lock-card button {
+  width: 100%;
+  height: 46px;
+  border-radius: 23px;
+  font-size: 1rem;
+  text-align: center;
+  color: #fff;
+}
+
+.lock-card input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.lock-card button {
+  background: #ff3d63;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lock-error {
+  min-height: 1.4em;
+  color: #ff8098;
+  font-size: 0.85rem;
 }

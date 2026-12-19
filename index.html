@@ -60,6 +60,52 @@
       })();
     </script>
 
+    <!-- Password screen: keeps casual visitors out, it is not real security -->
+    <div class="lock">
+      <form class="lock-card">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        <h2>Pavithra Gallery</h2>
+        <input type="password" id="password" placeholder="Enter password"
+          aria-label="Password" autocomplete="current-password" required />
+        <button type="submit">Open</button>
+        <p class="lock-error" role="alert"></p>
+      </form>
+    </div>
+    <script>
+      (() => {
+        // SHA-256 of the password, so the password is not written here
+        const HASH =
+          "56c1ca6c7401b2c55eb10ecbd489542cafa238353790e1fca987a6738fad7a80";
+        const lock = document.querySelector(".lock");
+        const open = () => {
+          lock.remove();
+          document.querySelector(".album-cover")?.removeAttribute("inert");
+        };
+        addEventListener("DOMContentLoaded", () => {
+          if (sessionStorage.getItem("unlocked") === HASH) return open();
+          document.querySelector(".album-cover").setAttribute("inert", "");
+        });
+        lock.querySelector("form").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const input = lock.querySelector("input");
+          const bytes = await crypto.subtle.digest(
+            "SHA-256",
+            new TextEncoder().encode(input.value)
+          );
+          const typed = [...new Uint8Array(bytes)]
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+          if (typed === HASH) {
+            sessionStorage.setItem("unlocked", HASH);
+            open();
+          } else {
+            lock.querySelector(".lock-error").textContent = "Wrong password";
+            input.select();
+          }
+        });
+      })();
+    </script>
+
     <div class="album-cover">
       <div class="swiper">
         <div class="swiper-wrapper">
