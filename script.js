@@ -215,19 +215,16 @@ progress.addEventListener("input", () => {
 
 progress.addEventListener("change", playSong);
 
-function toggle(button, on) {
-  button.setAttribute("aria-pressed", on);
+// Only one of shuffle and repeat can be on. Tapping the active one turns it off.
+function setMode(shuffle, repeat) {
+  shuffleOn = shuffle;
+  repeatOn = repeat;
+  shuffleButton.setAttribute("aria-pressed", shuffle);
+  repeatButton.setAttribute("aria-pressed", repeat);
 }
 
-shuffleButton.addEventListener("click", () => {
-  shuffleOn = !shuffleOn;
-  toggle(shuffleButton, shuffleOn);
-});
-
-repeatButton.addEventListener("click", () => {
-  repeatOn = !repeatOn;
-  toggle(repeatButton, repeatOn);
-});
+shuffleButton.addEventListener("click", () => setMode(!shuffleOn, false));
+repeatButton.addEventListener("click", () => setMode(false, !repeatOn));
 
 updateSongInfo();
 
